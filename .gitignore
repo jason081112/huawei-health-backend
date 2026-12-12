@@ -1,0 +1,136 @@
+# ==============================================================================
+# 健康数据 —— 绝对不入库
+# ==============================================================================
+# 本项目处理的是个人敏感健康数据（PPG 心律失常筛查等）。
+# 数据只存在于本机，仓库里只允许有代码、测试和文档。
+
+# --- 华为健康导出包（原始加密 ZIP） ---
+*.zip
+*.7z
+*.rar
+HUAWEI_HEALTH/
+HUAWEI_HEALTH_*/
+HUAWEI_HEALTHKIT_*/
+Health_data_*.zip
+Health_data_*/
+HUAWEI_Research-*/
+
+# --- 官方数据字典 ---
+*Data Field Description*.xlsx
+*Data Field Description*.xls
+
+# --- 华为导出包内的数据目录（解压后） ---
+Health detail data*/
+Sample sequence data*/
+Motion path detail data*/
+Sport per minute merged data*/
+SportsHealth data*/
+User route data*/
+User int plan*/
+User run plan*/
+User int run plan*/
+user guard data.json
+
+# --- 数据库文件（含健康明细） ---
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.duckdb
+
+# --- 合并/备份/归档产物 ---
+hw_health_merged/
+hw_health_old_versions_before_overlay.tar.gz
+hw_health*/
+old_versions/
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+
+# --- 导出的健康报告（含真实数据） ---
+reports/
+report/
+exports/
+export/
+*.report.html
+*_report.md
+ppg_report.md
+health_report*.html
+health_report*.md
+
+# --- 明文健康记录（防误创建） ---
+*.ppg.json
+*.arrhythmia.json
+*arrhythmia*.csv
+*ppg*.csv
+health detail data*.json
+sample sequence data*.json
+motion path detail data*.json
+
+# --- 凭据与密码 ---
+# ZIP 解压密码绝不入库
+*.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+password*.txt
+passwd*
+*.pem
+*.key
+auth.json
+
+# --- OCR / 依赖缓存 ---
+xlrd_pkg/
+site-packages/
+*.whl
+__pycache__/
+*.py[cod]
+
+# ==============================================================================
+# Python
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+
+# ==============================================================================
+# 编辑器 / 系统
+# ==============================================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================================================================
+# 日志与临时文件
+# ==============================================================================
+*.log
+logs/
+tmp/
+temp/
+.cache/

@@ -1,0 +1,30 @@
+# 借鉴来源声明
+
+本目录存放从第三方开源项目抽取的参考片段。仅作为实现 `huawei_backend` 时的对照，
+每个文件在实现完成后可以删除；项目的真实代码不依赖本目录。
+
+所有来源仓库均为 MIT 许可（`git-huawei-health-exporter` 与 `git-huawei-health-panel`
+许可证请以各自 LICENSE 为准，搬运前须复核）。
+
+## 待抽取清单
+
+| 目标文件 | 源仓库 | Commit | 抽取内容 |
+|---|---|---|---|
+| `huawei2gpx_attribute.py` | `m1ty/huawei2gpx` | `2d725d1a5ddc3ff906753253bcf8a81660558812` | `tp=lbs/h-r/alti/s-r` 解析、`lat=90.0/lon=-80.0` 暂停标记剔除、科学计数法时间戳还原 |
+| `clean_json.py` | `gkozyris/Huawei-Health-to-Health-connect` | `55cc828` | 未加引号数字键 `{1.0:439.0}` 补引号、尾逗号清理 |
+| `pack_blob.py` | `kele551/health-db-skill` | `19c40be076531076ef35702dc415c03c0869b66c` | `_pack()` / `_unpack()`：zlib + base64 压缩大字段 |
+| `db_paths.py` | `kele551/health-db-skill` | `19c40be076531076ef35702dc415c03c0869b66c` | `_detect_root()`、`DB_PATH` 的 `HEALTH_DB` 环境变量覆盖 |
+| `dry_run_shell.py` | `ryzwan29/huawei-health-exporter` | `fe96a4a` | `--dry-run` 分支、argparse 组织方式、latest snapshot 选择 SQL |
+| `ts_helpers.py` | `TomSkywalker/Huawei-Health-Raw-Export-Tools-and-Strava-export` | `6f7f99e619167686f25c0c7d9ae27efe2327ab22` | `ts_to_date()` / `ts_to_iso()` / `safe_float()` / `extract_metric_value()` / `print_progress_bar()` |
+
+## 说明
+
+- 本目录初始为空。A 方案的约定是：不预先搬运副本，而是在实现
+  `huawei_backend` 对应模块时再逐个重写并落到 `huawei_backend/` 里。
+- 需要原文对照时再重新 `git clone`，用完后删除克隆目录。
+- 每个落地文件的头部必须写：
+  ```
+  # source: <repo>@<commit>
+  # license: <MIT 等>
+  # borrowed: <函数名列表>
+  ```
