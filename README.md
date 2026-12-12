@@ -1,5 +1,7 @@
 # huawei-health-backend
 
+[![CI](https://github.com/jason081112/huawei-health-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/jason081112/huawei-health-backend/actions/workflows/ci.yml)
+
 华为运动健康导出包的本地分析后端。
 
 **本仓库只包含代码，不包含任何健康数据。** 数据通过本地路径读取，绝不提交。
