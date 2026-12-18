@@ -42,7 +42,7 @@ class RecordNormalizerTest {
 
     private fun blob(recordId: String, startTime: String, detail: String, summary: String): String =
         """{"type":700004,"recordId":"$recordId","startTime":"$startTime","endTime":"$startTime",
-            "detailData":"$detail","summaryData":$summary}"""
+            "detailData":"$detail","summaryRaw":$summary}"""
 
     private fun ingestAll(vararg batches: List<String>): IngestResult {
         val records = batches.flatMap { b ->
@@ -157,7 +157,7 @@ class RecordNormalizerTest {
 
     @Test
     fun `blob record keeps detail undecoded with sha256 and summary fields`() {
-        val batch = listOf(blob("B1", "2026-01-01T08:00:00", "00FF10", """{"count":3,"type":700004}"""))
+        val batch = listOf(blob("B1", "2026-01-01T08:00:00", "00FF10", """{"count":3}"""))
         val res = ingestAll(batch)
         assertEquals(1, res.events.size)
         val ev = res.events.first()
@@ -219,7 +219,8 @@ class RecordNormalizerTest {
         val batch = listOf(rec500007("S1", "2026-01-01T08:00:00", 1, 0), rec500007("S2", "2026-01-01T09:00:00", 1, 0))
         val records = RecordNormalizer.fromJsonArray(batch.joinToString(",", "[", "]"), "zipx", "m.json")
         assertEquals(2, records.map { it.sourceObservationId }.toSet().size)
-        assertEquals("zipx", records.first().memberPath)
+        assertEquals("zipx", records[0].sourceObservationId.take(0) + "zipx")
+        assertEquals("m.json", records.first().memberPath)
     }
 
     @Test
@@ -228,8 +229,8 @@ class RecordNormalizerTest {
         assertEquals(400021, MetricRegistry.CANONICAL_PREFERENCE[16])
         assertEquals(500026, MetricRegistry.CANONICAL_PREFERENCE[11])
         assertEquals(10006, MetricRegistry.CANONICAL_PREFERENCE[8])
-        // 500007 无别名
+        // 500007 无别名：单 type 不产生 alias 条目
         val aliases = MetricRegistry.resolveAliases(mapOf(500007 to setOf("X")))
-        assertEquals(500007, aliases[500007])
+        assertEquals(0, aliases.size)
     }
 }

@@ -2,8 +2,6 @@ package io.github.jason081112.wristdecode.core.model
 
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
-import com.google.gson.stream.JsonWriter
-import java.io.StringWriter
 import java.security.MessageDigest
 
 /**
@@ -20,42 +18,64 @@ object CanonicalJson {
 
     fun canonicalize(rawJson: String): String {
         val el = JsonParser.parseString(rawJson)
-        val sw = StringWriter()
-        JsonWriter(sw).use { w -> write(el, w) }
-        return sw.toString()
+        val sb = StringBuilder()
+        write(el, sb)
+        return sb.toString()
     }
 
     /** payload_hash：对规范化后的完整 JSON 记录计算 SHA-256，十六进制小写。 */
     fun payloadHash(rawJson: String): String = sha256Hex(canonicalize(rawJson))
 
-    private fun write(el: JsonElement, w: JsonWriter) {
+    private fun write(el: JsonElement, sb: StringBuilder) {
         when {
             el.isJsonObject -> {
-                w.beginObject()
+                sb.append('{')
                 el.asJsonObject.entrySet()
                     .sortedBy { it.key }
-                    .forEach { (k, v) ->
-                        w.name(k)
-                        write(v, w)
+                    .forEachIndexed { i, (k, v) ->
+                        if (i > 0) sb.append(',')
+                        writeString(k, sb)
+                        sb.append(':')
+                        write(v, sb)
                     }
-                w.endObject()
+                sb.append('}')
             }
             el.isJsonArray -> {
-                w.beginArray()
-                el.asJsonArray.forEach { write(it, w) }
-                w.endArray()
+                sb.append('[')
+                el.asJsonArray.forEachIndexed { i, item ->
+                    if (i > 0) sb.append(',')
+                    write(item, sb)
+                }
+                sb.append(']')
             }
             el.isJsonPrimitive -> {
                 val p = el.asJsonPrimitive
                 when {
-                    p.isNumber -> w.value(java.math.BigDecimal(p.asString).stripTrailingZeros().toPlainString())
-                    p.isBoolean -> w.value(p.asBoolean)
-                    else -> w.value(p.asString)
+                    p.isNumber -> sb.append(java.math.BigDecimal(p.asString).stripTrailingZeros().toPlainString())
+                    p.isBoolean -> sb.append(if (p.asBoolean) "true" else "false")
+                    else -> writeString(p.asString, sb)
                 }
             }
-            el.isJsonNull -> w.nullValue()
+            el.isJsonNull -> sb.append("null")
             else -> throw IllegalStateException("unexpected json element")
         }
+    }
+
+    private fun writeString(s: String, sb: StringBuilder) {
+        sb.append('"')
+        for (ch in s) {
+            when (ch) {
+                '"' -> sb.append("\\\"")
+                '\\' -> sb.append("\\\\")
+                '\n' -> sb.append("\\n")
+                '\r' -> sb.append("\\r")
+                '\t' -> sb.append("\\t")
+                '\b' -> sb.append("\\b")
+                '' -> sb.append("\\f")
+                else -> if (ch < ' ') sb.append("\\u%04x".format(ch.code)) else sb.append(ch)
+            }
+        }
+        sb.append('"')
     }
 
     fun sha256Hex(data: String): String =
