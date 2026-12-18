@@ -19,7 +19,7 @@ object ZoneTime {
             } else {
                 ZoneOffset.of(cleaned)
             }
-        } catch (_: DateTimeParseException) {
+        } catch (_: Exception) {
             try {
                 ZoneId.of(tz.trim())
             } catch (_: Exception) {

@@ -27,7 +27,8 @@ class ZoneTimeTest {
     @Test
     fun `split produces date hour month in zone`() {
         // 2026-01-01T08:30:00+08:00 = 2026-01-01T00:30:00Z
-        val ms = 1767225000000L // 2026-01-01T00:30:00Z
+        // 2026-01-01T08:30:00+08:00 = 2026-01-01T00:30:00Z
+        val ms = 1767227400000L
         val parts = ZoneTime.split(ms, "+0800")
         assertEquals("2026-01-01", parts.localDate)
         assertEquals(8, parts.localHour)
@@ -38,8 +39,8 @@ class ZoneTimeTest {
 
     @Test
     fun `parseEpochMillis accepts epoch text and ISO`() {
-        assertEquals(1767225000000L, ZoneTime.parseEpochMillis("1767225000000"))
-        assertEquals(1767225000000L, ZoneTime.parseEpochMillis("2026-01-01T00:30:00Z"))
+        assertEquals(1767227400000L, ZoneTime.parseEpochMillis("1767227400000"))
+        assertEquals(1767227400000L, ZoneTime.parseEpochMillis("2026-01-01T00:30:00Z"))
         assertEquals(null, ZoneTime.parseEpochMillis("garbage"))
         assertEquals(null, ZoneTime.parseEpochMillis(null))
     }
