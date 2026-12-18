@@ -33,6 +33,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.jason081112.wristdecode.ui.screens.EventDetailScreen
+import io.github.jason081112.wristdecode.ui.screens.HomeTab
+import io.github.jason081112.wristdecode.ui.screens.ImportScreen
+import io.github.jason081112.wristdecode.ui.screens.MoreTab
+import io.github.jason081112.wristdecode.ui.screens.ReportScreen
+import io.github.jason081112.wristdecode.ui.screens.RhythmTab
+import io.github.jason081112.wristdecode.ui.screens.SettingsScreen
+import io.github.jason081112.wristdecode.ui.screens.SleepTab
+import io.github.jason081112.wristdecode.ui.screens.SleepTrendScreen
+import io.github.jason081112.wristdecode.ui.screens.SportDetailScreen
+import io.github.jason081112.wristdecode.ui.screens.SportTab
 import io.github.jason081112.wristdecode.ui.theme.WristColors
 
 /** 根级 5 Tab + 子页路由。 */
