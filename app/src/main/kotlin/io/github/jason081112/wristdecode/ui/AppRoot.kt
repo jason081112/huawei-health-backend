@@ -1,4 +1,4 @@
-package io.github.jason081112.wristdecode.ui.screens
+package io.github.jason081112.wristdecode.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
