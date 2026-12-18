@@ -154,9 +154,9 @@ fun SportDetailScreen() {
     ) {
         Text("跑步 · 12/14", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            MetricCard("距离", "5.2", "km", Modifier.weight(1f))
+            MetricCard("距离", "5.2", "km", modifier = Modifier.weight(1f))
             MetricCard("时长", "32'18\"", modifier = Modifier.weight(1f))
-            MetricCard("配速", "6'13\"", "/km", Modifier.weight(1f))
+            MetricCard("配速", "6'13\"", "/km", modifier = Modifier.weight(1f))
         }
         GlassCard {
             SectionTitle("GPS 轨迹")

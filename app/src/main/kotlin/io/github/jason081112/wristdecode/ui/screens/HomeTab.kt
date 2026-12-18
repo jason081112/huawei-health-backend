@@ -99,9 +99,9 @@ fun HomeTab(
 
         // KPI 三格
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            MetricCard("心率", "72", "bpm", Modifier.weight(1f))
-            MetricCard("血氧", "98", "%", Modifier.weight(1f))
-            MetricCard("步数", "8,432", null, Modifier.weight(1f))
+            MetricCard("心率", "72", "bpm", modifier = Modifier.weight(1f))
+            MetricCard("血氧", "98", "%", modifier = Modifier.weight(1f))
+            MetricCard("步数", "8,432", modifier = Modifier.weight(1f))
         }
 
         // 统计条
