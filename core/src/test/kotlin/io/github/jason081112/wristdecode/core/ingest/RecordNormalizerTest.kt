@@ -46,8 +46,8 @@ class RecordNormalizerTest {
 
     private fun ingestAll(vararg batches: List<String>): IngestResult {
         val records = batches.flatMap { b ->
-            b.mapIndexed { i, s -> RecordNormalizer.fromJsonArray(s, "zipsha", "member$i.json") }
-        }.flatten()
+            RecordNormalizer.fromJsonArray(b.joinToString(",", "[", "]"), "zipsha", "member.json")
+        }
         return RecordNormalizer.normalize(records)
     }
 
