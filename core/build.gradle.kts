@@ -3,7 +3,7 @@ plugins {
     `java-library`
 }
 
-java {
+kotlin {
     jvmToolchain(17)
 }
 
