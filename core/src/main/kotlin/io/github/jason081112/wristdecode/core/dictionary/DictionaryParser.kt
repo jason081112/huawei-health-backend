@@ -146,15 +146,17 @@ object DictionaryParser {
                 out.add(EnumValue(dash.groupValues[1].toInt(), dash.groupValues[2].trim()))
                 continue
             }
-            val direct = Regex("^(\\d+)\\s*([^0-9－-].*)$").find(line)
-            if (direct != null) {
-                out.add(EnumValue(direct.groupValues[1].toInt(), direct.groupValues[2].trim()))
-                continue
-            }
-            // "* 2代表疑似早搏" / "1代表未见异常"
-            val dai = Regex("^\\*?\\s*(\\d+)\\s*代表\\s*(.+)$").find(line)
+            // "* 2代表疑似早搏" / "1代表未见异常" / "* 4不规则心率-存在房颤风险"（先剥可选 "* " 前缀）
+            val body = line.removePrefix("*").trim()
+            val dai = Regex("^(\\d+)\\s*代表\\s*(.+)$").find(body)
             if (dai != null) {
                 out.add(EnumValue(dai.groupValues[1].toInt(), dai.groupValues[2].trim()))
+                continue
+            }
+            // "4不规则心率-存在房颤风险"（数字后直接接文本）
+            val direct = Regex("^(\\d+)\\s*([^0-9－-].*)$").find(body)
+            if (direct != null) {
+                out.add(EnumValue(direct.groupValues[1].toInt(), direct.groupValues[2].trim()))
             }
         }
         return out
