@@ -137,7 +137,7 @@ object RecordNormalizer {
     /** BLOB 粒度：detailData(hex 未解码) + summaryData 可读字段。 */
     internal fun extractBlob(r: RawRecord): Quadruple<Boolean, String, String, Map<String, String>>? {
         val detail = r.raw.get("detailData")?.asString ?: return null
-        val summary = r.raw.getAsJsonObject("summaryData")
+        val summary = r.raw.getAsJsonObject("summaryRaw") ?: r.raw.getAsJsonObject("summaryData")
         val fields = summary?.entrySet()?.associate { (k, v) ->
             k to (if (v.isJsonPrimitive) v.asString else v.toString())
         } ?: emptyMap()
