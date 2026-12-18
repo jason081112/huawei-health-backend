@@ -111,9 +111,9 @@ object RecordNormalizer {
                         continue
                     }
                 }
-                candidate.isAliasDuplicate = true
             }
-            events[candidate.eventUuid] = candidate
+            events[candidate.eventUuid] =
+                if (canonicalType != r.type) candidate.copy(isAliasDuplicate = true) else candidate
         }
 
         return IngestResult(events.values.toList(), conflicts, unknown, sightings)
