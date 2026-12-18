@@ -9,6 +9,8 @@ kotlin {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    // zip4j：华为导出 ZIP 是 AES 加密，先验其 API（2.11.5）
+    testImplementation("net.lingala.zip4j:zip4j:2.11.5")
 }
 
 tasks.test {
