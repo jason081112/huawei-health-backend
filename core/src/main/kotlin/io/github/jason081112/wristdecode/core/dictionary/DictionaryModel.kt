@@ -17,7 +17,6 @@ data class KeyEntry(val key: String, val healthType: String?, val structureName:
 
 /** 一个业务结构 sheet（如 ArrhythmiaResult）的字段表。 */
 data class StructureSheet(val name: String, val fields: List<FieldEntry>)
-package io.github.jason081112.wristdecode.core.dictionary
 
 /** 字典解析结果。解析不到的内容进入 unresolved，绝不抛异常丢弃。 */
 data class DictionaryModel(
