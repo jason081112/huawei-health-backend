@@ -39,7 +39,7 @@ class DictionaryParserTest {
     @Test
     fun `sheet names keep trailing space and map to worksheet paths`() {
         val model = DictionaryParser.parse(ByteArrayInputStream(fixture()))
-        assertEquals(3, model.sheets.size)
+        assertEquals("sheets=" + model.sheets.keys + " unresolved=" + model.unresolved, 3, model.sheets.size)
         assertTrue(model.sheets.keys.contains("Key health value definition "))
         assertTrue(model.sheets["ArrhythmiaResult"]!!.startsWith("worksheets/"))
     }
@@ -78,7 +78,7 @@ class DictionaryParserTest {
         ), measureType.enums)
 
         val ppg = sheet.fields.first { it.name == "ppgIrregularHeartbeat" }
-        assertEquals(listOf(
+        assertEquals("ppg=" + ppg.enums + " desc=" + ppg.description, listOf(
             EnumValue(1, "未见异常"),
             EnumValue(2, "疑似早搏"),
             EnumValue(3, "疑似房颤"),
