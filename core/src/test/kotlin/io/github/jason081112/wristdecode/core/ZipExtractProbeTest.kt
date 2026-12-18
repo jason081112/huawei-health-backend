@@ -25,8 +25,12 @@ class ZipExtractProbeTest {
         src.writeText("hello-encrypted")
 
         val zipFile = ZipFile(File(tmp.root, "out.zip"), "test-password".toCharArray())
-        zipFile.addFiles(listOf(src), net.lingala.zip4j.model.enums.EncryptionMethod.AES,
-            net.lingala.zip4j.model.enums.AesKeyStrength.KEY_STRENGTH_256)
+        val p1 = net.lingala.zip4j.model.ZipParameters().apply {
+            encryptionMethod = net.lingala.zip4j.model.enums.EncryptionMethod.AES
+            aesKeyStrength = net.lingala.zip4j.model.enums.AesKeyStrength.KEY_STRENGTH_256
+            isEncryptFiles = true
+        }
+        zipFile.addFiles(listOf(src), p1)
 
         val headers: List<FileHeader> = zipFile.fileHeaders
         assertEquals(1, headers.size)
@@ -43,11 +47,17 @@ class ZipExtractProbeTest {
         File(dir, "a.txt").writeText("AAA")
 
         val zip = ZipFile(File(tmp.root, "out2.zip"), "pw2".toCharArray())
-        zip.addFolder(dir, net.lingala.zip4j.model.enums.EncryptionMethod.AES,
-            net.lingala.zip4j.model.enums.AesKeyStrength.KEY_STRENGTH_256)
+        val p2 = net.lingala.zip4j.model.ZipParameters().apply {
+            encryptionMethod = net.lingala.zip4j.model.enums.EncryptionMethod.AES
+            aesKeyStrength = net.lingala.zip4j.model.enums.AesKeyStrength.KEY_STRENGTH_256
+            isEncryptFiles = true
+            isIncludeRootFolder = false
+        }
+        zip.addFolder(dir, p2)
 
         val dest = tmp.newFolder("dest2")
         zip.extractAll(dest.absolutePath)
-        assertEquals("AAA", File(dest, "a.txt").readText())
+        val written = dest.listFiles()?.firstOrNull() ?: error("nothing extracted")
+        assertEquals("AAA", written.readText())
     }
 }

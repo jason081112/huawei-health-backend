@@ -12,23 +12,20 @@ import java.util.zip.ZipOutputStream
  */
 object TestXlsxBuilder {
 
-    private val sharedStrings = mutableListOf<String>()
+    data class Cell(val col: String, val type: String, val value: String)
+    data class Row(val cells: List<Cell>)
 
     private fun s(v: String): Int {
-        val i = sharedStrings.indexOf(v)
-        return if (i >= 0) i else { sharedStrings.add(v); sharedStrings.size - 1 }
+        val i = shared.indexOf(v)
+        return if (i >= 0) i else { shared.add(v); shared.size - 1 }
     }
 
-    /** rows: 每行是 (列字母, 值, 类型) 三元组，类型 s=shared, inline=inlineStr, n=数值 */
-    fun build(sheets: List<Triple<String, String, List<Row>>>): ByteArray {
-
-    data class Row(val cells: List<Cell>)
-    data class Cell(val col: String, val type: String, val value: String)
+    private val shared = mutableListOf<String>()
 
     fun build(sheets: List<Triple<String, String, List<Row>>>): ByteArray {
-        sharedStrings.clear()
-        val sheetXmls = sheets.mapIndexed { idx, (_, _, rows) ->
-            Triple(idx + 1, sheets[idx].second, renderSheet(rows))
+        shared.clear()
+        val sheetXmls = sheets.mapIndexed { idx, triple ->
+            Triple(idx + 1, triple.first, renderSheet(triple.third))
         }
         val workbook = buildString {
             append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
@@ -36,7 +33,8 @@ object TestXlsxBuilder {
             append("xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">")
             append("<sheets>")
             sheetXmls.forEach { (num, name, _) ->
-                append("<sheet name=\"${esc(name)}\" sheetId=\"$num\" r:id=\"rId$num\"/>")
+                append("<sheet name=\"").append(esc(name)).append("\" sheetId=\"").append(num)
+                    .append("\" r:id=\"rId").append(num).append("\"/>")
             }
             append("</sheets></workbook>")
         }
@@ -44,14 +42,17 @@ object TestXlsxBuilder {
             append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
             append("<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">")
             sheetXmls.forEach { (num, _, _) ->
-                append("<Relationship Id=\"rId$num\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet$num.xml\"/>")
+                append("<Relationship Id=\"rId").append(num)
+                    .append("\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet")
+                    .append(num).append(".xml\"/>")
             }
             append("</Relationships>")
         }
         val sharedXml = buildString {
             append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
-            append("<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"${sharedStrings.size}\" uniqueCount=\"${sharedStrings.size}\">")
-            sharedStrings.forEach { v -> append("<si><t>${esc(v)}</t></si>") }
+            append("<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"")
+                .append(shared.size).append("\" uniqueCount=\"").append(shared.size).append("\">")
+            shared.forEach { v -> append("<si><t>").append(esc(v)).append("</t></si>") }
             append("</sst>")
         }
 
@@ -74,13 +75,13 @@ object TestXlsxBuilder {
         append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
         append("<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData>")
         rows.forEachIndexed { ri, row ->
-            append("<row r=\"${ri + 1}\">")
+            append("<row r=\"").append(ri + 1).append("\">")
             row.cells.forEach { c ->
-                val ref = "${c.col}${ri + 1}"
+                val ref = c.col + (ri + 1)
                 when (c.type) {
-                    "s" -> append("<c r=\"$ref\" t=\"s\"><v>${s(c.value)}</v></c>")
-                    "inline" -> append("<c r=\"$ref\" t=\"inlineStr\"><is><t>${esc(c.value)}</t></is></c>")
-                    else -> append("<c r=\"$ref\"><v>${esc(c.value)}</v></c>")
+                    "s" -> append("<c r=\"").append(ref).append("\" t=\"s\"><v>").append(s(c.value)).append("</v></c>")
+                    "inline" -> append("<c r=\"").append(ref).append("\" t=\"inlineStr\"><is><t>").append(esc(c.value)).append("</t></is></c>")
+                    else -> append("<c r=\"").append(ref).append("\"><v>").append(esc(c.value)).append("</v></c>")
                 }
             }
             append("</row>")
@@ -90,7 +91,7 @@ object TestXlsxBuilder {
 
     private fun esc(v: String) = v.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 
-    // convenience DSL
+    // convenience
     fun row(vararg cells: Cell) = Row(cells.toList())
     fun sCell(col: String, value: String) = Cell(col, "s", value)
     fun inlineCell(col: String, value: String) = Cell(col, "inline", value)
