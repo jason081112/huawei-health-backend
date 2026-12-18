@@ -54,7 +54,9 @@ object MetricRegistry {
     }
 
     fun granularityFor(type: Int, formatProfile: FormatProfile): Granularity = when {
-        type == 500007 || type == 700004 || type == 700013 -> Granularity.RECORD
+        formatProfile == FormatProfile.SAMPLE_SEQUENCE -> Granularity.BLOB
+        type == 500007 -> Granularity.RECORD
+        type == 700004 || type == 700013 -> Granularity.BLOB
         formatProfile == FormatProfile.HUAWEI_2026_DETAIL_SUMMARY -> Granularity.RECORD
         formatProfile == FormatProfile.HUAWEI_2025_ATTRIBUTE -> Granularity.RECORD
         formatProfile == FormatProfile.SAMPLE_SEQUENCE -> Granularity.BLOB
