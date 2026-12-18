@@ -43,7 +43,7 @@ class DictionaryParserTest {
             throw IllegalStateException("sheets=" + model.sheets.keys + " unresolved=" + model.unresolved)
         }
         assertTrue(model.sheets.keys.contains("Key health value definition "))
-        if (!model.sheets["ArrhythmiaResult"]!!.startsWith("worksheets/")) {
+        if (model.sheets["ArrhythmiaResult"] != "xl/worksheets/sheet3.xml") {
             throw IllegalStateException("arr path=" + model.sheets["ArrhythmiaResult"])
         }
     }
