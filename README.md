@@ -2,9 +2,16 @@
 
 [![CI](https://github.com/jason081112/huawei-health-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/jason081112/huawei-health-backend/actions/workflows/ci.yml)
 
-华为运动健康导出包的本地分析后端。
+华为运动健康导出包的本地分析后端。附带安卓应用「**腕上解码**」。
 
 **本仓库只包含代码，不包含任何健康数据。** 数据通过本地路径读取，绝不提交。
+
+## 安卓应用：腕上解码
+
+- 包名：`io.github.jason081112.wristdecode`
+- 模块：`core`（纯 Kotlin JVM）+ `app`（Compose UI）
+- 构建方式：GitHub Actions `ci.yml` 的 `android` job 构建，产物上传为 `app-debug` artifact（`app-debug.apk`）
+
 
 ## 原则
 
@@ -17,8 +24,11 @@
 
 ```
 huawei-health-backend/
-├── huawei_backend/       # 主代码
-├── tests/                # 测试
+├── huawei_backend/       # 主代码（Python）
+├── tests/                # 测试（Python）
+├── core/                 # 安卓应用：纯 Kotlin 业务模块
+├── app/                  # 安卓应用：Compose UI 入口
+├── gradle/               # Gradle wrapper 配置
 ├── vendor/reference/     # 借鉴源码的索引（NOTICE），不放数据
 ├── .gitignore            # 健康数据白名单式排除
 └── README.md

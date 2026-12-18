@@ -88,3 +88,34 @@ jobs:
           if [ -f requirements-dev.txt ]; then python -m pip install -r requirements-dev.txt; fi
       - name: pytest
         run: python -m pytest -q
+
+  android:
+    name: Android build (Gradle)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - uses: android-actions/setup-android@v3
+      - name: Accept SDK licenses
+        run: yes | sdkmanager --licenses >/dev/null || true
+      - name: Install SDK components
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Core unit tests
+        run: gradle :core:test --no-daemon
+      - name: App unit tests
+        run: gradle :app:testDebugUnitTest --no-daemon
+      - name: App lint
+        run: gradle :app:lintDebug --no-daemon
+        continue-on-error: true
+      - name: Assemble debug APK
+        run: gradle :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/*.apk
