@@ -172,6 +172,7 @@ object DictionaryParser {
 
     private fun newDocumentBuilder(): javax.xml.parsers.DocumentBuilder {
         val f = DocumentBuilderFactory.newInstance()
+        f.isNamespaceAware = true
         f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
         try { f.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "") } catch (_: Exception) {}
         return f.newDocumentBuilder()
