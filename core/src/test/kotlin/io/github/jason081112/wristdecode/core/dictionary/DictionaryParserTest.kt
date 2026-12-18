@@ -39,8 +39,8 @@ class DictionaryParserTest {
     @Test
     fun `sheet names keep trailing space and map to worksheet paths`() {
         val model = DictionaryParser.parse(ByteArrayInputStream(fixture()))
-        assertTrue(model.sheets.keys.contains("Key health value definition "))
         assertEquals(3, model.sheets.size)
+        assertTrue(model.sheets.keys.contains("Key health value definition "))
         assertTrue(model.sheets["ArrhythmiaResult"]!!.startsWith("worksheets/"))
     }
 

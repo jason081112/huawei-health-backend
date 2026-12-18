@@ -140,10 +140,15 @@ object DictionaryParser {
         for (raw in text.split('\n')) {
             val line = raw.trim()
             if (line.isEmpty()) continue
-            // "0- 自动测量" / "1- 主动测量"
+            // "0- 自动测量" / "1- 主动测量" / "4不规则心率-存在房颤风险"（数字后直接接文本）
             val dash = Regex("^(\\d+)\\s*[-－]\\s*(.+)$").find(line)
             if (dash != null) {
                 out.add(EnumValue(dash.groupValues[1].toInt(), dash.groupValues[2].trim()))
+                continue
+            }
+            val direct = Regex("^(\\d+)\\s*([^0-9－-].*)$").find(line)
+            if (direct != null) {
+                out.add(EnumValue(direct.groupValues[1].toInt(), direct.groupValues[2].trim()))
                 continue
             }
             // "* 2代表疑似早搏" / "1代表未见异常"
